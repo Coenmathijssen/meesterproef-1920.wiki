@@ -191,3 +191,7 @@ function injectSpotifyData(data, location, length, title = '') {
 
 # 4. Maken van een digitaal design
 We waren het er als groep over eens dat het huidige digitale prototype nog wat steriel en karakterloos was. Het voldeed niet aan de CMD-kwaliteit. Om dit te tackelen hebben we besloten om dezelfde techniek te gebruiken als de vorige keer. Namelijk: iedereen maakt een aantal digitale designs van belangrijke schermen. Vervolgens vergelijken we deze met elkaar en kiezen we de beste uit. Ik kwam met het volgende design:
+
+<img src="https://lh5.googleusercontent.com/R0Zm8CmfnM1TTuSsKG6tPNHfRF5DI-OWIYxKtizaJdtXJUeOQWx_jDRuknOdy1JWrTckgDE6qUpNuOCAiuXasw0v2aYFLCwNDHMRxoV0AWl123Z-PIxKavs_kjyiwgwMgNBoZ1A" alt="digital designs" />
+
+Mijn doel bij deze digitale ontwerpen was om het heel erg laagdrempelig en conversational te houden. Alles komt dus als een spraakballonetje in de applicatie. Daarnaast is het heel erg clean en zijn de belangrijke woorden gehighlight met een groene kleur. Zo begrijpen én mensen die niet zo begaan zijn met techniek het goed (want er staat veel uitleggende tekst), maar kunnen wat meer technisch begaafde mensen ook al uit de voeten met de groen gekleurde teksten. Uiteindelijk is een groot deel van het idee in het daadwerkelijke prototype beland. We hebben dit gecombineerd met het beste werk van mijn teamgenoten.
