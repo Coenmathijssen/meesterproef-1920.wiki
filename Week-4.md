@@ -81,3 +81,77 @@ function cleanSpotifyLikedSongs (data) {
 
 Vervolgens worden de eerste 5 album covers in het overzichtsscherm geïnjecteerd en de Spotify nummers met de functionele injectSpotifyData in een lijst. Zo kan de gebruiker ook makkelijk bij nummers die hij/zij heeft gefavoriet, in plaats van alles elke keer op te moeten zoeken.
 
+# 3. Muziekspeler
+De muziek wordt nu wel afgespeeld als je erop klikt, alleen nu is het ook nog zaak dat er een mooie muziekspeler verschijnt, waarbij je ook het nummer kan pauzeren en de speler groter kan maken. Ook moeten we ervoor zorgen dat de muziekspeler groter wordt als je erop klikt, zodat je het vanuit daar kan koppelen aan een herinnering. 
+
+## 3.1 Muziekspeler klein 
+Wanneer je op een nummer klikt (die zijn geïnjecteerd in de html), wordt dat gehele html gecloned en doorgegeven aan de showPlayerSmall functie. Deze laat de muziekspeler verschijnen door de `visibility: hidden` weg te halen. Vervolgens wordt eerst deze speler leeg gehaald (voor het geval er een ander nummer aan het spelen was). Daarna wordt het nieuwe geclonede HTML element geappend aan de muziekspeler. Ook wordt het afspeel icoon veranderd in een pauze knop (omdat het nummer meteen afspeelt als je erop klikt).
+
+```javascript
+function showPlayerSmall(song) {
+    // Make player visible
+    musicPlayer.classList.add('visible');
+    // Remove id for showing only the nav and add id for showing nav + music player
+    mainContainer[0].removeAttribute('id');
+    mainContainer[0].setAttribute('id', 'navigation-state--all');
+    // Clear player and add song in it
+    songInformation.innerHTML = '';
+    songInformation.append(song);
+    // Set icon to pause, because song is playing
+    let control = controls.children;
+    control = control[0];
+    control.src = '/pause_icon.svg';
+    playState = false;
+}
+```
+
+## 3.2 Pause/play toggle
+Ik heb een playState waarde die veranderd van false naar true. Als de player op pauze staat veranderd het naar false, en als het wel afspeelt is het true. Dit gebruik ik om het afspeel icoon ook te togglen. Nu werkt het pauzeren / afspelen ook!
+
+```javascript
+// Toggle pause play on click on controls
+const controls = document.getElementsByClassName('controls')[0];
+if (controls) {
+    controls.addEventListener('click', togglePausePlay);
+}
+let playState = false;
+function togglePausePlay() {
+    // Get control img element
+    let control = controls.children;
+    control = control[0];
+    // Toggle player
+    player.togglePlay();
+    // Toggle pause / play image
+    const pause = '/pause_icon.svg';
+    const play = '/play_icon.svg';
+    if (playState === false) {
+        control.src = play;
+        playState = true;
+    } else {
+        control.src = pause;
+        playState = false;
+    }
+}
+```
+
+## Speler vergroten on click
+Wanneer er op de speler wordt geklikt (dus niet op het pause/play icoon), dan vergroot de speler. Dit is binnen javascript slechts een class die wordt toegevoegd / weggehaald. Voor de rest is het css die dit oppakt. Ook verschijnt dan de knop waarbij je het nummer kan opslaan.
+
+```javascript
+// Toggle visibility of favorite songs
+const playlistLarge = document.getElementsByClassName('playlist-large')[0];
+const playListSmall = document.getElementById('playlist-small');
+if (playListSmall) {
+    playListSmall.addEventListener('click', showPlaylist);
+}
+function showPlaylist() {
+    playlistLarge.classList.add('visible');
+}
+const backOverview = document.getElementById('back-overview');
+if (backOverview) {
+    backOverview.addEventListener('click', hidePlaylist);
+}
+function hidePlaylist() {
+    playlistLarge.classList.remove('visible');
+}
+```
