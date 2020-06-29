@@ -1,3 +1,5 @@
+18 mei t/m 22 mei
+
 De eerste week bestond vooral uit het goed begrijpen van de opdracht, een duidelijke richting kiezen en onze weg naar voren goed uit te denken. Coderen kwam er nog niet aan te pas. Ondanks dat de leraren wel prefereerden dat we meteen aan de slag gingen met code, hebben we besloten om ons echt te gaan focussen op het concept goed uitwerken. Dit om te voorkomen dat we als een kip zonder kop door de weken heen gingen zonder duidelijke prioriteiten te hebben. 
 
 Voordat we kunnen beginnen met mogelijke ontwerpen op papier te zetten en uit te werken, is het belangrijk dat we de opdracht écht goed begrijpen. Marnix en Martijn hadden al een sterk concept liggen, dus voor ons was het eerst taak om dat te begrijpen. Daarom hebben we een debriefing gemaakt van hun briefing. Omdat het zaak was dat we met z'n allen een diepe kennis hebben van het probleem en de oplossing, hebben we gezamenlijk in een Discord groep en met Google docs de volgende debriefing geschreven:
