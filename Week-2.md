@@ -343,3 +343,16 @@ Voor Stylelint hebben wij de volgende regels opgesteld:
 Verder hebben we nog zelf een regel toegevoegd dat er gewerkt moet worden met 4 indents (tabs):
 
 <img src="https://lh4.googleusercontent.com/TDEfn1nKXIUoQ6aXdA72lFRQrqcimRJjKPV9XCqmqoS1B8GI_kncXbXTzBM6_Xs-2eHIeB7lzRvSz460S3mLNYlGhiFFYurLTfZhYCzqTlExKLeTI3Fcy4LP5svqifqomxftlMM" alt="linter config" />
+
+## 6. Extra features schetsen
+Op basis van de feedback hebben we besloten om ons te focussen op een paar extra features: 
+1. We willen specifiek vragen naar persoonlijke dingen (muzieksmaak, genre of decennium) als de gebruiker een profiel aanmaakt. 
+2. Toon de UI van de muzieknummers meer in een conversational UI (het lijkt nu een beetje op Spotify).
+3. Voeg tags en/of emoties toe aan herinneringen.
+4. Maak de herinneringen meer laagdrempelig. Ga van simpel naar complex. Hoe kan je minder gedetailleerde herinneringen goed opslaan?
+
+We hebben schetsen gemaakt voor elke feature, zodat we hier weer goede ontwerp keuzes uit kunnen nemen.
+
+![schets1](https://user-images.githubusercontent.com/43337909/86010864-46ecdc00-ba1c-11ea-8e9d-5cd491b7f49d.png)
+![schets2](https://user-images.githubusercontent.com/43337909/86010861-46544580-ba1c-11ea-888e-7f7cb33642ca.png)
+![schets3](https://user-images.githubusercontent.com/43337909/86010855-43f1eb80-ba1c-11ea-9a15-74b721f9932a.png)
