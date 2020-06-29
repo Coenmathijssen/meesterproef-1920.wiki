@@ -162,7 +162,7 @@ function encodeToBase64(text) {
 
 Belangrijk om te vermelden is dat dit allemaal server side acties zijn. Deze acties gebeuren dus als een bepaalde url in express wordt gehit.
 
-### 3.2 Spotify muziek afspelen via sockets
+## 3.2 Spotify muziek afspelen via sockets
 Eerst hadden Simone en ik bedacht om het afspelen van muziek via sockets te laten verlopen. Dus als het event playSong wordt afgevuurd, wordt de data van een nummer opgehaald en afgespeeld. Dit ziet er als volgt uit:
 
 ```javascript
@@ -223,3 +223,123 @@ module.exports.listen = function (server) {
     return io;
 };
 ```
+Na de meeting met de opdrachtgevers kwamen we erachter dat dit niet ideaal werkt voor hun. Het is namelijk zo dat als je muziek afspeelt via sockets, dat het daadwerkelijke afspelen via Spotify zelf gaat. Gevolg hiervan is dat je Spotify te allen tijden open moet hebben staan (beide op mobiel en desktop). Dit druist in tegen het principe dat de webapp laagdrempelig moet zijn. Nu moet je namelijk rekening houden met twee apps. Dit werkt verwarrend, omdat het nu niet meer een geheel is. Valide punten en helemaal mee eens. Dus we moeten volgende week op zoek gaan naar iets anders. Wel een beetje zonde van onze tijd, maar deze code kan altijd nog van pas komen!
+
+## 3.3 Muziek zoeken en afspelen
+Om de bovenstaande code echt werkend te krijgen. Moet het gekoppeld worden aan een formulier. Ik heb de een input gemaakt waarbij je een tekst kan invoeren. Vervolgens is er een submit knop waarbij de data naar de server wordt gestuurd. Deze data wordt meegegeven aan de functie die via sockets de muziek zoekt binnen Spotify. Deze geeft de Spotify data terug waarmee je daadwerkelijk het nummer kan gaan afspelen. Hier heb ik de volgende functie voor geschreven:
+
+```javascript
+module.exports = (req, res) => {
+    if (req.cookies.ACCESS_TOKEN) {
+        search(req.body.song, req.cookies.ACCESS_TOKEN).then(data => {
+            const cleanedData = cleanData(data);
+            console.log(cleanedData);
+            res.send(data);
+        });
+    } else {
+        getRefreshToken(req, res).then(ACCESS_TOKEN => {
+            // Run search with query
+            search(req.body.song, ACCESS_TOKEN).then(data => {
+                const cleanedData = cleanData(data);
+                console.log(cleanedData);
+                res.send(data);
+            });
+        });
+    }
+    console.log(req.cookies.ACCESS_TOKEN);
+};
+
+async function search(searchQuery, token) {
+    const spotifyToken = token;
+    const song = searchQuery;
+
+    const url = `https://api.spotify.com/v1/search?q=${song}&type=track,artist`;
+    const headers = {
+        method: 'GET',
+        headers: {
+            'Accept': 'application/json',
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${spotifyToken}`
+        }
+    };
+
+    const response = await fetch(url, headers);
+    const data = await response.json();
+    return data;
+}
+```
+
+## 4. Data cleaning
+Nu hebben we succesvol data opgehaald wanneer de gebruiker muziek aan het zoeken is. Alleen geeft Spotify een enorme hoeveelheid data terug. Een groot deel daarvan hebben we helemaal niet nodig. Daarom moeten we eerst nog even de data opschonen. Aan de ene kant willen we artiesten opslaan, en aan de andere kant de nummers. Daarom hebben Simone en ik een functie geschreven die de kern van de informatie opslaat van beide muziek en nummers. Alle andere metadata kunnen we weggooien. De kern van de data:
+- Id. Met het id van een nummer of artiest kan je het weer terugvinden bij het afspelen van een nummer. Deze id heeft Spotify nodig om iets te vinden.
+- Name. Dit is de naam van het nummer.
+- Artists. De artiesten die het nummer hebben gemaakt.
+- imageSmall. De thumbnail foto van de artiest of het album
+- imageLarge. Idem dito, maar dan groot.
+
+Om deze data op te slaan, hebben we de volgende functie geschreven:
+```javascript
+function cleanData (data) {
+   let cleanedData = {
+       artists: null,
+       tracks: null
+   };
+ 
+   if (data.artists) {
+       const artists = data.artists.items.map(item => {
+           return {
+               'id': item.id,
+               'name': item.name,
+               'imageSmall': item.images.length > 0 ? item.images[1].url : null,
+               'imageLarge': item.images.length > 0 ? item.images[0].url : null,
+               'genres': item.genres
+           };
+       });
+       cleanedData.artists = artists;
+ 
+   } if (data.tracks) {
+       const tracks = data.tracks.items.map(item => {
+           if (item.type === 'track') {
+               let artists = item.artists.map(artist => {
+                   return artist.name;
+               });
+          
+               return {
+                   'id': item.id,
+                   'name': item.name,
+                   'external_urls': item.external_urls.spotify,
+                   'artists': artists,
+                   'imageSmall': item.album.images.length > 0 ? item.album.images[1].url : null,
+                   'imageLarge': item.album.images.length > 0 ? item.album.images[0].url : null
+               };
+           }
+       });
+       cleanedData.tracks = tracks;
+   }
+   return cleanedData;
+}
+ 
+module.exports = { cleanData };
+```
+
+## 5. Linter
+Om zo consistent mogelijk samen te werken hebben we ESLint en Stylelint gebruikt. Dit zijn tools (oftwel: linters) die ervoor zorgen dat onze “code syntax” consistent blijft. ESLint is voor JavaScript is Stylelint is voor CSS. 
+
+Voor ESLint hebben wij de volgende regels opgesteld:
+1. 4 indents (tab)
+2. enkele quotes
+3. semicolon aan het einde van een regel code
+4. maken gebruik van ES6
+
+Deze zijn allemaal verwerkt in een config file hieronder:
+
+<img src="https://lh3.googleusercontent.com/Ht6gTzDcl_lCDsG13_dhKw00xCsaZhVxPqu0bwjaslKyrgnzR4hWld9JrP4SYx2boim30HbAMTZ9InBvdxB9TY24_16g5Qw-cXPyrAaq11Z7Anm2rIFFtibEqkixMQeImSoD5HM" alt="linter config" />
+
+Voor Stylelint hebben wij de volgende regels opgesteld:
+1. een SCSS bestand eindigt altijd met een nieuwe regel
+2. properties staan in een block op alfabetische volgorde
+3. bij het schrijven met decimale getallen die beginnen met een 0, kan deze weggelaten worden (dus `.5em` in plaats van `0.5em`)
+
+Verder hebben we nog zelf een regel toegevoegd dat er gewerkt moet worden met 4 indents (tabs):
+
+<img src="https://lh4.googleusercontent.com/TDEfn1nKXIUoQ6aXdA72lFRQrqcimRJjKPV9XCqmqoS1B8GI_kncXbXTzBM6_Xs-2eHIeB7lzRvSz460S3mLNYlGhiFFYurLTfZhYCzqTlExKLeTI3Fcy4LP5svqifqomxftlMM" alt="linter config" />
