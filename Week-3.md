@@ -113,6 +113,7 @@ if (songSubmit && songInput) {
 }
 ```
 
+## 3.2 XML HTTP request
 Nu hebben we de waarde van wat iemand heeft ingevoerd in onze client side javascript. Nu zijn we helemaal ready om een XML HTTP request uit te voeren waarbij de data wordt opgehaald bij de zoekterm. De juiste headers (waaronder de ACCESS_TOKEN) worden weer meegestuurd en voila, de data wordt terug gegeven:
 
 ```javascript
@@ -140,6 +141,7 @@ function searchXML(song) {
 }
 ```
 
+## 3.3 Injecteren van Spotify data
 Vervolgens wordt de data weer schoongemaakt met de data clean functie zoals eerder benoemd. Nu is het zaak om deze data nog te injecteren in de HTML, zodat we het ook daadwerkelijk kunnen gaan afspelen. Hier heb ik een functie geschreven. Deze heb ik vervolgens ook om geschreven zodat het op meer punten in de applicatie toepasbaar is. Wat je moet meegeven is de data, de locatie waar het geïnjecteerd moet worden, hoeveel van de data geïnjecteerd moet worden (length), en de titel die erboven moet verschijnen. Als je geen titel meegeeft, verschijnt er ook geen titel. Binnen elk nummer maak ik meteen een functie aan waarbij het nummer af wordt gespeeld. Zo is de cirkel rond en werkt het zoeken en afspelen van Spotify nummers als een geheel!
 
 ```javascript
@@ -186,3 +188,6 @@ function injectSpotifyData(data, location, length, title = '') {
     }
 }
 ``` 
+
+# 4. Maken van een digitaal design
+We waren het er als groep over eens dat het huidige digitale prototype nog wat steriel en karakterloos was. Het voldeed niet aan de CMD-kwaliteit. Om dit te tackelen hebben we besloten om dezelfde techniek te gebruiken als de vorige keer. Namelijk: iedereen maakt een aantal digitale designs van belangrijke schermen. Vervolgens vergelijken we deze met elkaar en kiezen we de beste uit. Ik kwam met het volgende design:
