@@ -15,10 +15,10 @@ Dit is nog een leuk animatie effect op de scroll-snap:
 [Scroll snap - intersection observer api](https://developer.mozilla.org/en-US/docs/Web/API/Intersection_Observer_API)
 https://codepen.io/joostf/pen/qJmWzb
 
-# 1. Database - data opslaan (vervolg)
+# 2. Database - data opslaan (vervolg)
 Vorige week heb ik ervoor gezorgd dat er een connectie is met mongodb. We maken daarbij gebruik van Mongo Atlas, een online omgeving waarbij iedereen de database kan bereiken. Dit is handig, aangezien er meer mensen in de database moeten kunnen. 
 
-## 1.1 Mongoose schema / data model
+## 2.1 Mongoose schema / data model
 Mongoose heeft een schema nodig, zodat Mongodb wat voor data in de database terecht komt. Door dit vaste patroon is het veiliger en meer solide. Dit voorkomt daarnaast dat data van structuur veranderd en daardoor corrupt raakt. Het schema heb ik in twee delen opgedeeld. Aan de ene kant heb je een account schema. Hier komt alle data in met betrekking tot een account. Daarnaast heb ik een schema bedacht voor alle herinneringen die je opslaat. Deze komen dus in twee verschillende 'clusters' in de database. Mongodb wil daarnaast weten wat voor data het kan verwachten. Dus is het een array, getal, string of object? Uiteindelijk kwam ik op het volgende schema uit. Belangrijk om te vermelden dat alles met betrekking tot de database server side is. 
 
 ```javascript
@@ -87,7 +87,7 @@ const Memory = mongoose.model('Memory', memory);
 module.exports = { Account, Memory };
 ```
 
-## 1.2 Foto's lokaal opslaan met Multer
+## 2.2 Foto's lokaal opslaan met Multer
 Voordat ik kan beginnen met het opslaan van herinneringen, moet ik er eerst voor zorgen dat foto's juist lokaal worden opgeslagen. Hiervoor gebruik ik Multer. Dit is een npm package die foto's kan omzetten en kan bijschrijven op een lokaal apparaat. Via de documentatie heb ik de volgende code geschreven om bestanden op te slaan:
 
 ```javascript
@@ -108,7 +108,7 @@ const upload = multer({ storage: storage });
 
 Hierbij sla ik een bestand op met de exacte upload datum, gevolgd door de bestandsnaam. Hierdoor wordt uitgesloten dat er ooit bestanden met exact dezelfde naam wordt opgeslagen. Dan zou de app namelijk breken.
 
-## 1.3 Een herinnering opslaan in de database
+## 2.3 Een herinnering opslaan in de database
 Nu de foto's ook succesvol worden opgeslagen, is het tijd om een herinnering op te slaan in de database. Dit doen we via een POST request. Alle inputs worden hierbij meegestuurd, zodat ik deze kan opslaan in de database. Al deze data is te bereiken via req.body.inputNaam. Bij een herinnering opslaan is het ook mogelijk dat er meerdere input velden zijn met dezelfde naam. Dan wordt het een array. Dit is zo bij de titel, description en keywords. Daarom check ik met een ternary statement of de array leeg is. Zo ja, dan sla ik `null` op. Anders de ingevoerde data. Wanneer je upload.single() meegeeft als parameter, is de data van de foto ook beschikbaar. Daarbij sla ik het type, de naam en de url op in de database. Daarnaast sla ik ook de data van het nummer op. Dit doe ik door de data van het nummer in onzichtbare input velden te zetten. Hierdoor heb ik deze data ook server side beschikbaar. Vervolgens sla ik het geheel op in de database met `newMemory.save()`. Nu is de data opgeslagen en begint het meer op een geheel te lijken.
 
 ```javascript
@@ -158,10 +158,10 @@ app.post('/submit-memory', upload.single('image-upload'), (req, res) => {
 });
 ```
 
-# 2. Database - data tonen
+# 3. Database - data tonen
 Nu de data is opgeslagen is het tijd om de data ook daadwerkelijk te gaan tonen. Hierbij moeten twee dingen gebeuren. Als eerste moet ik alle data in een mooi overzicht tonen. Daarnaast moet elke herinnering een detail pagina krijgen wanneer je erop klikt. 
 
-## 2.1 Herinnering overzicht
+## 3.1 Herinnering overzicht
 Wanneer het overzicht wordt bekeken (de gebruiker komt op '/memories-overview'), haal ik alle herinneringen op. Dit omdat ik bij `Memory.find({})` lege parameters meegeef, waardoor er geen criteria zijn en alles wordt teruggegeven. Alles van Mongoose is asynchroon. Daarom moet ik een `.then` gebruiken om de data beschikbaar te hebben. Vervolgens stuur ik deze data mee in de pagina. 
 
 ```javascript
@@ -247,7 +247,7 @@ Omdat er nu daadwerkelijk data wordt meegegeven, moet ik het EJS bestand ook eve
 </section>
 ```
 
-## 2.2 Herinnering detail pagina's
+## 3.2 Herinnering detail pagina's
 Om detailpagina's te genereren heb je een id nodig. Met Express kun je namelijk `.get('/:id', async (req, res) => {...})` gebruiken, waarbij je detailpagina's kan tonen. Mongodb genereert bij elk item ook een id. Deze had ik hierbij dus gebruikt. Dit had ik allemaal perfect opgezet, alleen toen ging de webapp volledig stuk. Het inloggen via Spotify werkte opeens niet meer: de callback redirect bleef hangen. 
 
 Na een paar verschrikkelijk frustrerende uren ben ik er eindelijk achter gekomen wat het probleem is. Wanneer je `.get(':id') gebruikt, denkt Express dus bij alle url's die je op de server niet afvangt, dat het wel een id moet zijn. En als je op Spotify inlogt en deze je terug verwijst naar de website, gaat dit via een hele lange url. Deze kent Express niet en dus denkt de server dat het wel een id moet zijn. Daarom wordt de ACCESS_TOKEN niet goed opgehaald en gaat het inloggen stuk.
@@ -419,3 +419,9 @@ Vervolgens moet ik ook de ejs van de detailpagina weer aanpassen. Dit is eigenli
 <%- include('partials/navigation-holder') %>
 <%- include('partials/footer') %>
 ```
+
+## 4. Stijling
+Daarnaast heb ik ook de SCSS gedeeltelijk herschreven om het goed te laten werken met data die kan variëren. Ook heb ik in het herinnering overzicht de background-images veranderd naar images in de html, omdat je de data niet in de css kan krijgen. Hierdoor moest ik de css van de overzichtspagina lichtelijk herschrijven.
+
+## 5. Voorbereiden presentaties
+Na een flinke nacht doorhalen zijn eindelijk alle onderdelen gereed voor de presentaties. Marissa en ik hebben besloten om samen te presenteren, omdat wij daar niet veel moeite mee hebben en redelijk vertrouwen hebben in onze presentatie kwaliteiten. We hebben besproken dat Marissa de introductie, een diepere uitleg over de vertaling van de emoties en het slot op zich neemt. Ik laat middenin het prototype zien en onderbouw ondertussen onze keuzes. Dit is heel goed verlopen.
