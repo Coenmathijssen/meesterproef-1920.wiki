@@ -1,3 +1,5 @@
+**15 juni t/m 19 juni**
+
 De laatste week alweer! Er zijn nog wel een behoorlijk aantal dingen die aangepakt moeten worden. Maar ik heb er alle vertrouwen in dat het goed gaat komen.
 
 # 1. Standup met Joost
