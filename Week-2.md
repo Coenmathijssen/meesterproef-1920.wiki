@@ -40,9 +40,11 @@ Om de OAuth 2.0 voor de Spotify API te gebruiken, heb je de volgende variabelen 
 Deze variabelen zijn terug te vinden in het Spotify Developer Dashboard. De Spotify Redirect-URI moet worden ingesteld in uw SPotify-dashboard. Deze URI moet hetzelfde zijn als uw callback-URI. Anders zal de OAuth niet slagen. Het is belangrijk om te onthouden dat deze URI zal veranderen zodra u de applicatie wilt deployen. Daarnaast mogen de Client Id en de Client Secret nooit zichtbaar zijn in Github. Deze kun je  bijvoorbeeld opslaan in een dotenv bestand. Hier is een voorbeeld van hoe wij dit hebben aangepakt;
 
 .env.example
+```javascript
 CLIENT_ID='client id from your Spotify Developer account'
 CLIENT_SECRET='client from your Spotify Developer account'
 REDIRECT_URI='redirect URL'
+```
 
 ### OAuth flow
 <img src="https://developer.spotify.com/assets/AuthG_AuthoriztionCode.png" alt="oauth flow Spotify" />
