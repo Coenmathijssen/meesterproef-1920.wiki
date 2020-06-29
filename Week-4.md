@@ -155,3 +155,21 @@ function hidePlaylist() {
     playlistLarge.classList.remove('visible');
 }
 ```
+
+# 4. Opzetten database
+Voor het opslaan en de management van data maken we gebruik van Mongodb: een niet-relationele database. Zo houden we onze data gestructureerd en breekt de webapp niet wanneer de server uitvalt. Voor Mongodb gebruiken we Mongoose om het werkbaar te maken binnen onze code. Deze week heb ik nog de absolute basis van de database opgezet. Ik heb mongoose geïnstalleerd, een account aangemaakt en gezorgd dat er een connectie is. Nu is het nog zaak om volgende (de laatste alweer!) week de database helemaal functioneel te maken.
+
+Voor mongoose heb je een URI nodig die uniek is voor je database. Hier zitten ook het gebruikersnaam en wachtwoord in, dus dit mag absoluut niet hard coded erin staan. Dit staat daarom in de dotenv file. De mongoose werkt asynchroon, waardoor je callbacks voorbij gaat zien komen.
+
+```javascript
+// Mongoose setup
+mongoose.connect(process.env.MONGODB_URI || 'mongodb://localhost/rtw_database', {
+    useNewUrlParser: true,
+    useUnifiedTopology: true,
+    useCreateIndex: true
+}).catch(err => console.log(err));
+
+mongoose.connection.on('connected', () => {
+    console.log('mongoose is connected');
+});
+```
