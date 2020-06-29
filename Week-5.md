@@ -1,6 +1,6 @@
 De laatste week alweer! Er zijn nog wel een behoorlijk aantal dingen die aangepakt moeten worden. Maar ik heb er alle vertrouwen in dat het goed gaat komen.
 
-1. Standup met Joost
+# 1. Standup met Joost
 Het is de laatste week, vrijdag zijn de eindpresentaties. Wat is het plan nu, wat zijn de eindstappen? Werk met het projectbord om te bedenken wat er nog moet gebeuren en om in de gaten te houden of alles is afgevinkt.
 
 In de Design rationale staat o.a.:
@@ -18,7 +18,7 @@ https://codepen.io/joostf/pen/qJmWzb
 # 1. Database - data opslaan (vervolg)
 Vorige week heb ik ervoor gezorgd dat er een connectie is met mongodb. We maken daarbij gebruik van Mongo Atlas, een online omgeving waarbij iedereen de database kan bereiken. Dit is handig, aangezien er meer mensen in de database moeten kunnen. 
 
-# 1.1 Mongoose schema / data model
+## 1.1 Mongoose schema / data model
 Mongoose heeft een schema nodig, zodat Mongodb wat voor data in de database terecht komt. Door dit vaste patroon is het veiliger en meer solide. Dit voorkomt daarnaast dat data van structuur veranderd en daardoor corrupt raakt. Het schema heb ik in twee delen opgedeeld. Aan de ene kant heb je een account schema. Hier komt alle data in met betrekking tot een account. Daarnaast heb ik een schema bedacht voor alle herinneringen die je opslaat. Deze komen dus in twee verschillende 'clusters' in de database. Mongodb wil daarnaast weten wat voor data het kan verwachten. Dus is het een array, getal, string of object? Uiteindelijk kwam ik op het volgende schema uit. Belangrijk om te vermelden dat alles met betrekking tot de database server side is. 
 
 ```javascript
@@ -245,4 +245,177 @@ Omdat er nu daadwerkelijk data wordt meegegeven, moet ik het EJS bestand ook eve
      
     <a href="/add-memory" class="add-btn"><img src="plus.svg" alt="Add icon"></a>
 </section>
+```
+
+## 2.2 Herinnering detail pagina's
+Om detailpagina's te genereren heb je een id nodig. Met Express kun je namelijk `.get('/:id', async (req, res) => {...})` gebruiken, waarbij je detailpagina's kan tonen. Mongodb genereert bij elk item ook een id. Deze had ik hierbij dus gebruikt. Dit had ik allemaal perfect opgezet, alleen toen ging de webapp volledig stuk. Het inloggen via Spotify werkte opeens niet meer: de callback redirect bleef hangen. 
+
+Na een paar verschrikkelijk frustrerende uren ben ik er eindelijk achter gekomen wat het probleem is. Wanneer je `.get(':id') gebruikt, denkt Express dus bij alle url's die je op de server niet afvangt, dat het wel een id moet zijn. En als je op Spotify inlogt en deze je terug verwijst naar de website, gaat dit via een hele lange url. Deze kent Express niet en dus denkt de server dat het wel een id moet zijn. Daarom wordt de ACCESS_TOKEN niet goed opgehaald en gaat het inloggen stuk.
+
+Een oplossing hiervoor is om een id te gebruiken die alleen maar getallen bevat. Om vervolgens de `.get('/:id')` aan te passen met een regex, zodat alleen id's met getallen herkend worden. Een probleem hierbij is dat de id's van Mongodb uit getallen én nummers bestaan. Daarom heb ik alle items een custom id meegegeven. Hier heb ik een korte functie voor geschreven:
+
+```javascript
+// Generate random id
+function generateId() {
+    return Math.floor(Math.random() * 100000000000000000);
+}
+```
+
+Nu kan ik de id route afvangen door als vereiste mee te geven dat het alleen maar nummers mogen zijn. De Spotify redirect maakt gebruik van getallen en nummers, waardoor de redirect weer goed gaat. Hiervoor heb ik een regex in de `.get` verwerkt:
+
+```javascript
+app.get('/:id(\\d+)/', async (req, res) => {...})
+```
+
+Nu werkt de app eindelijk weer en kan ik weer door met mijn leven. Voor de rest werkt het genereren van een detailpagina eigenlijk precies hetzelfde als de overzichtspagina. Het verschil is nu dat de ik wel echt zoek om een specifiek iets: namelijk op de genereerde id. Vandaar dat het nu `.findOne({memoryId: myId}) is. Vervolgens geef ik die data weer door aan het memory-details ejs bestand. Daarbij wordt er telkens een unieke url gegenereerd met de id.
+
+```javascript
+app
+    .get('/:id(\\d+)/', async (req, res) => {
+        let myId = req.params.id;
+
+        if (!req.cookies.REFRESH_TOKEN) {
+            res.redirect('/login');
+            
+        } else {
+            if (req.cookies.ACCESS_TOKEN) {
+                Memory
+                    .findOne({memoryId: myId})
+                    .then((data) => {
+                        data = data.toJSON();
+                        router.pageWithData(res, 'memory-details', 'Herinnering details', data, revManifest);
+                    })
+                    .catch((err) => {
+                        console.log('couldnt get memories from database', err);
+                    });
+            } else {
+                getRefreshToken(req, res).then(() => {
+                    Memory
+                        .findOne({memoryId: myId})
+                        .then((data) => {
+                            let dataNew = JSON.stringify(data);
+                            router.pageWithData(res, 'memory-details', 'Herinnering details', data, revManifest);
+                        })
+                        .catch((err) => {
+                            console.log('couldnt get memories from database', err);
+                        });
+                });
+            }
+        }
+    });
+```
+
+Vervolgens moet ik ook de ejs van de detailpagina weer aanpassen. Dit is eigenlijk precies hetzelfde principe als hierboven, behalve dat het (visueel) juist krijgen van de sliders die Jennifer gemaakt had nog wel een dingetje. Uiteindelijk is dit ook gelukt met wat trial en error. 
+
+```ejs
+<header>
+  <%- include('partials/head') %>
+  <!-- <h1><%= title %></h1> -->
+</header>
+
+<section class="container container--details" id="navigation-state--nav-only">
+    <div class="container--details-back">
+        <a href="/memories-overview" class="back">Terug naar herinneringen</a>
+    </div>
+        <% if (data.title) { %>
+            <h1><%=data.title%></h1>
+        <% } %>
+        <p>Toegevoegd door op <span class="date"> 15-05-2020</span></p>
+        <% if (data.description) { %>
+            <p><%=data.description%></p>
+        <% } %>
+        <% if (data.song) { %>
+            <div class="song-information song-click" id="<%=data.song[0].id%>"> 
+        <% } else { %>
+            <div class="song-information"> 
+        <% } %>
+                <% if (data.media.length > 0) { %>
+                    <img src=".<%=data.media[0].path%>" alt="chosen memory image" class="background-image">
+                <% } else if (data.song.length > 0) { %>
+                    <img src="<%=data.song[0].albumCover%>" alt="album cover" class="background-image">
+                <% } %>
+                <div class="overlay"></div>
+                <p class="title"><%=data.song[0].name%></p>
+                <p class="artist"><%=data.song[0].artist%></p>
+                <img src="/play_icon_blue.svg" alt="play icon" class="play" id="play-btn">
+            </div>
+        
+        <h2>Alex's ervaring van de herinnering</h2>
+
+        <div class="sliders">
+            <p>Emotie</p>
+            <div class="slidecontainer">
+                <input type="range" min="1" max="5" step="1" 
+                <% if (data.emotion) { %>
+                    <% if (data.emotion === '5') { %>
+                        value="5"
+                    <% } else if (data.emotion === '4') { %>
+                        value="4"
+                    <% } else if (data.emotion === '3') { %>
+                        value="3"
+                    <% } else if (data.emotion === '2') { %>
+                        value="2"
+                    <% } else if (data.emotion === '1') { %>
+                        value="1"
+                    <% } %>
+                <% } else { %>
+                   5 <% } %> class="slider-heart" id="range-heart" list="number">
+                <svg class="heart" id="heart" data-name="heart" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 19.93 18.25">
+                    <title>Heart (ranking the experience color)</title>
+                    <path class="heart" id="heart-path"
+                          d="M225.09,262.45a5.54,5.54,0,0,1,5.17-3.27,4.84,4.84,0,0,1,3,1.46,5.63,5.63,0,0,1,1.17,3.22c.19,3-3.51,7.8-9.59,12.33a50.54,50.54,0,0,1-5.81-5.65c-2.73-3.12-3.56-4.86-3.52-6.56a6,6,0,0,1,.45-2.09,5.23,5.23,0,0,1,2.23-2.51C220,258.49,223.05,259.58,225.09,262.45Z"
+                          transform="translate(-214.95 -258.59)" />
+                </svg>
+                <p class="container-slider-value"><span class="value-heart" id="value-heart"></span><span
+                            id="value-descr-heart">normaal</span></p>
+            </div>
+        
+            <p>Energie</p>
+            <div class="slidecontainer">
+                <input type="range" min="1" max="5" step="1" 
+                <% if (data.energy) { %>
+                    <% if (data.energy === '5') { %>
+                        value="5"
+                    <% } else if (data.energy === '4') { %>
+                        value="4"
+                    <% } else if (data.energy === '3') { %>
+                        value="3"
+                    <% } else if (data.energy === '2') { %>
+                        value="2"
+                    <% } else if (data.energy === '1') { %>
+                        value="1"
+                    <% } %>
+                <% } else { %>
+                   5 <% } %> 
+                class="slider-lightning" id="range-lightning"
+                       list="number">
+                <svg class="lightning" id="lightning" id="lightning" data-name="lightning" xmlns="http://www.w3.org/2000/svg"
+                     viewBox="0 0 318.15 509.65">
+                    <title>Lightning (ranking the experience color)</title>
+                    <path id="lightning-path"
+                          d="M413.62,197.41a10.67,10.67,0,0,0-9.28-5.41H264.61L288,13a10.73,10.73,0,0,0-19.66-7L98.45,303.75A10.67,10.67,0,0,0,107.53,320H245.18L226.61,499.26a10.73,10.73,0,0,0,19.76,6.56L413.5,208.15a10.67,10.67,0,0,0,.13-10.74Z"
+                          transform="translate(-96.86 -1.16)" />
+                </svg>
+                <p class="container-slider-value"><span class="value-lightning" id="value-lightning"></span><span
+                            id="value-descr-lightning">normaal</span></p>
+            </div>
+        </div>
+
+        <div class="container-catchword">
+            <h2>Steekwoorden </h2>
+            <% if (data.title) { %>
+                <% data.keywords.forEach(keyword => {%>
+                    <span class="catchword"><%=keyword %></span>
+                    <% }) %>
+            <% } %>
+        </div>
+
+        <div class="container-btn">
+            <a class="share-btn" id="share-btn"><img src="share.svg" alt="Share icon"></a>
+            <a class="edit-btn"><img src="edit.svg" alt="Edit icon"></a>
+        </div>
+</section>
+
+<%- include('partials/navigation-holder') %>
+<%- include('partials/footer') %>
 ```
