@@ -86,3 +86,103 @@ function playSong(song, device_id) {
 ```
 
 Tot zover de web player! Er is alleen één nadeel aan het licht gekomen: deze webplayer werkt niet op IOS (suprise, suprise...). Maar dat komt eigenlijk ook weer heel goed uit. We kunnen nu namelijk onze oude techniek gebruiken als fallback voor IOS. Dan hebben we het beste van twee werelden.
+
+# 3. Probleem: van server side naar client side (opgelost met code review)
+Alleen liep ik nu tegen een probleem aan. De web player is client side. Om een nummer af te spelen, moet ik dus een client side functie laten afvuren. Echter worden nummers nu server side gefetched. Hoe krijgen we die nummers nou in de HTML vanuit de server, zodat we via die HTML het nummer kunnen laten afspelen via de client side functie `playSong`. Joost kwam met de oplossing. Namelijk dat het overbodig is om nu überhaupt sockets te gebruiken. Daarnaast is daar ook een probleem bij. Wanneer je namelijk een nummer via een socket in de html aanmaakt, wordt deze nog niet erkend in de DOM. Daar kan je dus geen eventListener of iets op zetten. Dit is natuurlijk wel nodig om het nummer af te spelen. Daarom kwam Joost met de suggestie om het hele vinden van een nummer ook gewoon client side uit te voeren. En dat dan niet met een fetch, maar  met een ouderwetse XML HTTP request. Vervolgens kan je die data gaan appenden aan de HTML, zodat je er client side mee kan interacteren. Ideaal dus. Ik had voorheen nog nooit een XML HTTP request gebruikt, dus dit was samen met Simone even puzzelen.
+
+## 3.1 Omschrijven naar een POST request.
+Voordat we aan de slag konden met een XML HTTP request, moeten we eerst even zorgen dat we het nummer goed binnen kunnen halen zonder dat de pagina refreshed (we willen immers dat alles op een single page gebeurd). Dus hebben we in onze HTML een input veld met een zoek icoon:
+
+```html
+<div class="search">
+    <input type="text" placeholder="Zoek naar een Spotify nummer" id="input_song">
+    <img src="/search_icon.svg" alt="search icon" id="submit_song">
+</div>
+
+Vervolgens vangen we dit af met client side javascript
+
+```javascript
+// Event listener to search for Spotify songs
+const songSubmit = document.getElementById('submit_song');
+const songInput = document.getElementById('input_song');
+
+if (songSubmit && songInput) {
+    songSubmit.addEventListener('click', () => {
+        searchXML(songInput.value);
+    });
+}
+```
+
+Nu hebben we de waarde van wat iemand heeft ingevoerd in onze client side javascript. Nu zijn we helemaal ready om een XML HTTP request uit te voeren waarbij de data wordt opgehaald bij de zoekterm. De juiste headers (waaronder de ACCESS_TOKEN) worden weer meegestuurd en voila, de data wordt terug gegeven:
+
+```javascript
+// Search for Spotify songs
+function searchXML(song) {
+    const ACCESS_TOKEN = getCookie('ACCESS_TOKEN');
+
+    const xhr = new XMLHttpRequest();
+    const cors = 'https://cors-anywhere.herokuapp.com/';
+    xhr.open('GET', `${cors}https://api.spotify.com/v1/search?q=${song}&type=track,artist`, true);
+    xhr.setRequestHeader('Accept', 'application/json');
+    xhr.setRequestHeader('Content-Type', 'application/json');
+    xhr.setRequestHeader('Authorization', `Bearer ${ACCESS_TOKEN}`);
+    xhr.send();
+
+    xhr.responseType = 'json';
+
+    xhr.onload = () => {
+        const responseObject = xhr.response;
+        const data = cleanData(responseObject);
+
+        const results = document.getElementsByClassName('results')[0];
+        injectSpotifyData(data.tracks, results, 3, '<h1>Bedoelde je één van deze nummers?</h1>');
+    };
+}
+```
+
+Vervolgens wordt de data weer schoongemaakt met de data clean functie zoals eerder benoemd. Nu is het zaak om deze data nog te injecteren in de HTML, zodat we het ook daadwerkelijk kunnen gaan afspelen. Hier heb ik een functie geschreven. Deze heb ik vervolgens ook om geschreven zodat het op meer punten in de applicatie toepasbaar is. Wat je moet meegeven is de data, de locatie waar het geïnjecteerd moet worden, hoeveel van de data geïnjecteerd moet worden (length), en de titel die erboven moet verschijnen. Als je geen titel meegeeft, verschijnt er ook geen titel. Binnen elk nummer maak ik meteen een functie aan waarbij het nummer af wordt gespeeld. Zo is de cirkel rond en werkt het zoeken en afspelen van Spotify nummers als een geheel!
+
+```javascript
+function injectSpotifyData(data, location, length, title = '') {
+    // Clear results
+    location.innerHTML = title;
+
+    // Insert results
+    for (let i = 0; i < length; i++) {
+        // Create an info container element
+        const info = document.createElement('div');
+
+        info.innerHTML = 
+            `<img src="${data[i].imageSmall}" alt="album cover">
+             <div class="song-information">
+                <p>${data[i].name}</p>
+                <p>${data[i].artists}</p>
+             </div>`;
+
+        // Set id of div to song id and add class 'song' to every div
+        info.id = data[i].id;
+        info.className = 'song';
+
+        // Push divs to given location 
+        location.appendChild(info);
+    }
+
+    // Add event listener to play song
+    const songs = document.getElementsByClassName('song');
+    let songsArray = Array.from(songs);
+
+    if (songsArray.length > 0) {
+        songsArray.forEach(song => {
+            song.addEventListener('click', songCallback);
+        });
+    }
+
+    function songCallback(e) {
+        playSong(this.id);
+
+        // Clone object and show in player
+        const song = this.cloneNode(true);
+        showPlayerSmall(song);
+    }
+}
+``` 
