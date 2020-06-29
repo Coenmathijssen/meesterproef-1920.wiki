@@ -53,3 +53,173 @@ REDIRECT_URI='redirect URL'
 - Spotify keert terug naar de applicatie op een ingestelde callback-URL(redirect URI)
 - Doe een verzoek tot de access en refresh token met een fetch, met de daarbij behorende .env gegevens. 
 - Nu kun je de Spotify-gegevens van de gebruiker ophalen via een fetch met de ACCESS_TOKEN. 
+
+Eerst heb je een url (overgenomen van Spotify) waarbij de gebruiker naar Spotify wordt gestuurd. Daarin staat informatie over welke data ik wil inlezen van de gebruiker:
+
+```javascript
+module.exports = (req, res) => {
+    const scopes = encodeURIComponent('user-read-private user-read-email user-library-read streaming');
+    res.redirect('https://accounts.spotify.com/authorize' + '?response_type=code' + '&client_id=' + process.env.SPOTIFY_CLIENT_ID + (scopes ? '&scope=' + encodeURIComponent(scopes) : '') + '&redirect_uri=' + encodeURIComponent(process.env.SPOTIFY_REDIRECT_URI));
+};
+```
+
+Vervolgens klikt de gebruiker op de knop waarbij hij toestemming verleend. Dan wordt de gebruiker teruggestuurd naar een callback. Hierin kan ik de ACCESS_TOKEN en REFRESH_TOKEN verkrijgen. Met deze tokens kan ik vervolgens data gaan opvragen van de gebruiker. Bij het verkrijgen van de tokens moet je een fetch doen met een aantal headers. Deze staan beschreven binnen de Spotify documentaties. Wanneer je dit request juist uit stuurt, krijg je de ACCESS_TOKEN en REFRESH_TOKEN terug. De ACCESS_TOKEN verloopt na een uur. Daarna kan je weer een nieuwe ophalen met de REFESH_TOKEN. 
+
+```javascript
+const fetch = require('node-fetch');
+const queryString = require('query-string');
+
+const { SPOTIFY_REDIRECT_URI, SPOTIFY_CLIENT_SECRET, SPOTIFY_CLIENT_ID } = process.env;
+
+module.exports = async (req, res) => {
+    const code = req.query.code;
+    const queryObject = {
+        grant_type: 'authorization_code',
+        code: code,
+        redirect_uri: SPOTIFY_REDIRECT_URI
+    };
+
+    const fetchOptions = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            'Authorization': `Basic ${encodeToBase64(`${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`)}`
+        }
+    };
+
+    const query = queryString.stringify(queryObject);
+    const url = `https://accounts.spotify.com/api/token?${query}`;
+
+    try {
+        const spotifyResponse = await fetch(url, fetchOptions);
+        const data = await spotifyResponse.json();
+
+        console.log('succesful: ', data);
+
+        // Set age of cookie access_token to 1 hour
+        res.cookie('ACCESS_TOKEN', data.access_token, { maxAge: 3600000 });
+      
+        res.cookie('REFRESH_TOKEN', data.refresh_token);
+
+        res.redirect('/memories-overview');
+    } catch (err) {
+        console.log('error verifying: ', err);
+        res.send(err);
+    }
+};
+
+function encodeToBase64(text) {
+    return new Buffer.from(text).toString('base64');
+}
+```
+
+Om de verlopen ACCESS_TOKEN op te halen gebruik ik een soortgelijk proces. Ik haal met deze functie de refresh token uit de cookies. Vervolgens stuur ik weer een fetch uit naar Spotify met de juiste headers. Met de dotenv SPOTIFY_CLIENT_SECRET, SPOTIFY_CLIENT_ID en de REFRESH_TOKEN kan je vervolgens weer een nieuwe ACCESS_TOKEN ophalen. Ik check bij elke pagina wissel of de token nog bestaat, en anders run ik deze functie asynchroon:
+
+```javascript
+const fetch = require('node-fetch');
+const queryString = require('query-string');
+
+const { SPOTIFY_CLIENT_SECRET, SPOTIFY_CLIENT_ID } = process.env;
+
+module.exports = async (req, res) => {
+    const refreshToken = req.cookies.REFRESH_TOKEN;
+
+    const query = queryString.stringify({
+        grant_type: 'refresh_token',
+        refresh_token: refreshToken
+    });
+
+    const options = {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+            Authorization: `Basic ${encodeToBase64(
+                `${SPOTIFY_CLIENT_ID}:${SPOTIFY_CLIENT_SECRET}`
+            )}`,
+        },
+    };
+    const url = `https://accounts.spotify.com/api/token?${query}`;
+
+    try {
+        const response = await fetch(url, options);
+        const data = await response.json();
+
+        // Store acces_token as cookie, with an expiring date of 1 hour
+        res.cookie('ACCESS_TOKEN', data.access_token, {
+            maxAge: 3600000
+        });
+
+    } catch (err) {
+        console.log('error getting refresh token: ', err);
+        res.send(err);
+    }
+};
+
+function encodeToBase64(text) {
+    return new Buffer.from(text).toString('base64');
+}
+```
+
+Belangrijk om te vermelden is dat dit allemaal server side acties zijn. Deze acties gebeuren dus als een bepaalde url in express wordt gehit.
+
+### 3.2 Spotify muziek afspelen via sockets
+Eerst hadden Simone en ik bedacht om het afspelen van muziek via sockets te laten verlopen. Dus als het event playSong wordt afgevuurd, wordt de data van een nummer opgehaald en afgespeeld. Dit ziet er als volgt uit:
+
+```javascript
+const server = require('../server.js');
+const socket = require('socket.io');
+
+// Socket setup
+const ioInstance = socket(server);
+
+ioInstance.on('connection', function () {
+    console.log('Halllooooooo coen');
+
+// Get song
+socket.on('getSong', function (id) {
+    socket.emit('getTokens', id);
+    socket.broadcast.emit('getTokens', id);
+});
+
+// Play song
+socket.on('playSong', function (myObject) {
+    // Fetch for streaming spotify to play a track
+    fetch('https://api.spotify.com/v1/me/player/play', {
+        method: 'PUT',
+        headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${myObject.accessToken}`,
+        },
+        body: JSON.stringify({
+            uris: [`spotify:track:${myObject.id}`],
+            title: [`spotify:track:${myObject.name}`],
+        }),
+    }).then(async (response) => {
+        tracksData = await response.json();
+        if (response.status == 403) {
+            socket.emit(
+                'server message',
+                'Server: You dont have a spotify premium account.You can chat with people but you cant listen to the party music.'
+            );
+        }
+        if (response.status == 404) {
+            socket.emit(
+                'server message',
+                'Server: We cant find an active device please open your spotify application on your own device and start a random track to active the session.'
+            );
+        }
+    });
+});
+});
+
+
+module.exports.listen = function (server) {
+    io = socket.listen(server);
+
+    io.on('connection', function () {
+        console.log('.....');
+    });
+
+    return io;
+};
+```
