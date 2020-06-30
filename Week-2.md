@@ -356,3 +356,7 @@ We hebben schetsen gemaakt voor elke feature, zodat we hier weer goede ontwerp k
 ![schets1](https://user-images.githubusercontent.com/43337909/86010864-46ecdc00-ba1c-11ea-8e9d-5cd491b7f49d.png)
 ![schets2](https://user-images.githubusercontent.com/43337909/86010861-46544580-ba1c-11ea-888e-7f7cb33642ca.png)
 ![schets3](https://user-images.githubusercontent.com/43337909/86010855-43f1eb80-ba1c-11ea-9a15-74b721f9932a.png)
+
+## 7. Code review
+**Vraag**: Hoe loop je elkaar niet in de weg wanneer je werkt in dezelfde module?
+**Antwoord van Janno**: De kern is om taken zo klein te maken, dat je nooit in dezelfde branch werkt. Maak taken zo minimaal dat je het altijd zo kan opsplitsen dat je niet aan hetzelfde hoeft te werken. Dan ga je namelijk code door elkaar heen schrijven en wordt het inefficiënt. Daarom is het ook zo belangrijk om heel modulair te werken. Zo kan je alles ook opsplitsen in meerdere files en loop je elkaar niet weg.
