@@ -195,3 +195,11 @@ We waren het er als groep over eens dat het huidige digitale prototype nog wat s
 <img src="https://lh5.googleusercontent.com/R0Zm8CmfnM1TTuSsKG6tPNHfRF5DI-OWIYxKtizaJdtXJUeOQWx_jDRuknOdy1JWrTckgDE6qUpNuOCAiuXasw0v2aYFLCwNDHMRxoV0AWl123Z-PIxKavs_kjyiwgwMgNBoZ1A" alt="digital designs" />
 
 Mijn doel bij deze digitale ontwerpen was om het heel erg laagdrempelig en conversational te houden. Alles komt dus als een spraakballonetje in de applicatie. Daarnaast is het heel erg clean en zijn de belangrijke woorden gehighlight met een groene kleur. Zo begrijpen én mensen die niet zo begaan zijn met techniek het goed (want er staat veel uitleggende tekst), maar kunnen wat meer technisch begaafde mensen ook al uit de voeten met de groen gekleurde teksten. Uiteindelijk is een groot deel van het idee in het daadwerkelijke prototype beland. We hebben dit gecombineerd met het beste werk van mijn teamgenoten.
+
+# 5. Code review
+**Vraag**: Is het handig om in onze situatie sockets te gebruiken?
+
+**Antwoord Joost**: Het is overbodig voor ons om sockets te gebruiken. Daarnaast is daar ook een probleem bij. Wanneer je namelijk een nummer via een socket in de html aanmaakt, wordt deze nog niet erkend in de DOM. Daar kan je dus geen eventListener of iets op zetten. Dit is natuurlijk wel nodig om het nummer af te spelen. Daarom kwam Joost met de suggestie om het hele vinden van een nummer ook gewoon client side uit te voeren. En dat dan niet met een fetch, maar met een ouderwetse XML HTTP request. 
+
+# 6. Design review
+Voor de design review van vandaag had ik niet een specifieke vraag. Ik ben tot nu toe ook nog niet zoveel met design en UX bezig geweest. We hebben gesproken over algemene feedback en ik heb geluisterd naar de andere vragen.
