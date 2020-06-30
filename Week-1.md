@@ -35,75 +35,71 @@ De gebruiker moet via een muziek streaming platform nummers kunnen opzoeken en a
 
 ## 1.6 Requirements
 Functional:
-Account aanmaken.
-Inloggen (op Spotify / Apple Music / Deezer).
-Muziek kunnen zoeken.
-Muziek kunnen liken.
-Opslaan van muziek als herinneringen.
-Afbeeldingen koppelen aan herinneringen.
-Audio koppelen aan herinneringen.
-Video koppelen aan herinneringen.
-Aanpassen van herinneringen.
-Emoties toevoegen aan herinneringen.
-Playlist samenstellen.
-Muziek zoeken op thema/jaar.
-Suggesties op maat.
-Slide show op ander (tweede) scherm.
-Categorieën van herinneringen / emoties.
-Tijdlijn voor het weergeven van herinneringen
-Non-functional:
-Applicatie moet laagdrempelig zijn.
-Herinneringen moeten snel toegevoegd kunnen worden.
+- Account aanmaken.
+- Inloggen (op Spotify / Apple Music / Deezer).
+- Muziek kunnen zoeken.
+- Muziek kunnen liken.
+- Opslaan van muziek als herinneringen.
+- Afbeeldingen koppelen aan herinneringen.
+- Audio koppelen aan herinneringen.
+- Video koppelen aan herinneringen.
+- Aanpassen van herinneringen.
+- Emoties toevoegen aan herinneringen.
+- Playlist samenstellen.
+- Muziek zoeken op thema/jaar.
+- Suggesties op maat.
+- Slide show op ander (tweede) scherm.
+- Categorieën van herinneringen / emoties.
+- Tijdlijn voor het weergeven van herinneringen
+- Non-functional:
+- Applicatie moet laagdrempelig zijn.
+- Herinneringen moeten snel toegevoegd kunnen worden.
 
 ## 1.7 MoSCoW
 MoSCow is een methode om de prioriteit per requirement in te schatten. We hebben dit weergegeven in deze tabel:
 
-Must have
-Herinnering aanmaken
-Tekst toevoegen aan herinnering
-Herinnering terugkijken
-Inloggen Spotify
-Muziek zoeken
-Shoud have
-Muziek toevoegen aan herinnering
-Audio toevoegen aan herinnering
-Afbeelding toevoegen aan herinnering
-Muziek opslaan in favorieten
-Could have
-Account aanmaken
-Inloggen
-Aanpassen herinnering
-Playlist samenstellen
-Video toevoegen aan herinnering
-Categorien toevoegen
-Slideshow herinneringen
-Would have
-VUI
-Suggesties op maat
-Pashword hashing
-Voldoen aan AVG
+**Must have**
+- Herinnering aanmaken
+- Tekst toevoegen aan herinnering
+- Herinnering terugkijken
+- Inloggen Spotify
+- Muziek zoeken
+**Should have**
+- Muziek toevoegen aan herinnering
+- Audio toevoegen aan herinnering
+- Afbeelding toevoegen aan herinnering
+- Muziek opslaan in favorieten
+**Could have**
+- Account aanmaken
+- Inloggen
+- Aanpassen herinnering
+- Playlist samenstellen
+- Video toevoegen aan herinnering
+- Categorieën toevoegen
+- Slideshow herinneringen
+**Would have**
+- VUI
+- Suggesties op maat
+- Password hashing
+- Voldoen aan AVG
 
 ## 1.8 Details
 Om ons te verdiepen in de context van deze applicatie, hebben we gebruik gemaakt van de DETAILS methode:
 
-Device: Mobiel
-Environment: Voornamelijk binnen, buiten
-Time: Hele dag
-Activity: Zingen, luisteren, dansen
-Individual: Laagdrempelig, simpel, one-primary-action-per-screen
-Location: In een verzorgingstehuis / thuis / tuin
-Social: Vriend/familielid/verzorger en patiënt, inloggen en delen door deze personen.
+- Device: Mobiel
+- Environment: Voornamelijk binnen, buiten
+- Time: Hele dag
+- Activity: Zingen, luisteren, dansen
+- Individual: Laagdrempelig, simpel, one-primary-action-per-screen
+- Location: In een verzorgingstehuis / thuis / tuin
+- Social: Vriend/familielid/verzorger en patiënt, inloggen en delen door deze personen.
 
 ## 1.9 User Scenario
-Wie is de gebruiker? Een Alzheimer patiënt, zijn verzorg(st)ers, familieleden en vrienden.
-
-Wat wil de gebruiker? Herinneringen opslaan en ophalen door middel van muziek.
-
-Waar gaat de gebruiker het gebruiken? Thuis of buiten (in de buurt van het huis).
-
-Waarom wil de gebruiker het gebruiken? De band tussen vrienden/familie/verzorger versterken door middel van het ophalen van herinneringen met muziek. Om de emotionele toestand positief te beïnvloeden. Om cognitieve vaardigheden minder hard af te laten glijden.
-
-Hoe gaat de gebruiker het gebruiken? De verzorger zal een nummer opzoeken via de telefoon voor de patiënt. De patiënt krijgt optioneel bijbehorende afbeeldingen/video/audio te zien/horen. Bij de juiste muziek kunnen gerelateerde herinneringen op worden gehaald en vast worden gelegd binnen de app. Herinneringen kunnen te allen tijde terug worden gekeken.
+- Wie is de gebruiker? Een Alzheimer patiënt, zijn verzorg(st)ers, familieleden en vrienden.
+- Wat wil de gebruiker? Herinneringen opslaan en ophalen door middel van muziek.
+- Waar gaat de gebruiker het gebruiken? Thuis of buiten (in de buurt van het huis).
+- Waarom wil de gebruiker het gebruiken? De band tussen vrienden/familie/verzorger versterken door middel van het ophalen van herinneringen met muziek. Om de emotionele toestand positief te beïnvloeden. Om cognitieve vaardigheden minder hard af te laten glijden.
+- Hoe gaat de gebruiker het gebruiken? De verzorger zal een nummer opzoeken via de telefoon voor de patiënt. De patiënt krijgt optioneel bijbehorende afbeeldingen/video/audio te zien/horen. Bij de juiste muziek kunnen gerelateerde herinneringen op worden gehaald en vast worden gelegd binnen de app. Herinneringen kunnen te allen tijde terug worden gekeken.
 
 # 2. Planning
 Om overzicht te houden over wat er allemaal moet gebeuren, hebben we besloten samen te gaan werken in Trello. Daarna hebben we toch maar besloten om dit om te zetten naar GitHub Projects. Dit omdat iedereen dan op een simpele manier alle issues kan koppelen aan taken. Zo blijft alles op één plek en zijn verbanden makkelijker te trekken. Alle issues krijgen een bepaalde tag (bijvoorbeeld development) en worden taken toegewezen aan één of meerdere personen. 
@@ -150,4 +146,29 @@ Dit ziet er zo uit:
 
 De audio frames (spectogram links) gaan door de convolutional layers (de dikke staven). Om vervolgens door de 'global temporal pooling' laag te gaan, waarbij over de hele tijd as wordt gegaan en statistieken worden berekend over de geleerde features van de tijd van het nummer (ziek ingewikkeld). Na de berekening door het neural network, komt de time signature, key, mode, tempo, en loudness eruit. Hiermee kunnen nummers vergeleken worden. 
 </details>
+
+# 5. Gesprek opdrachtgever
+Op 22 mei hebben we onze eerste versie van het prototype gepresenteerd aan de opdrachtgever. We kregen veel goede feedback:
+
+- Het is een goed idee om accounts op te splitsen.
+- Misschien kan je t.o.v van de gebruiker (verzorger) andere content weergeven. Dus niet dat alle content samenkomt.
+- Misschien kunnen jullie wat meer communiceren dat de app een herinnering apps is, i.p.v een muziek app. Ons idee hierbij is om een kleine uitleg toe te voegen voordat de gebruiker de app gaat gebruiken. Voor de zero state kan je een mini uitleg animeren over de app.
+- Kijk of er apps bestaan die herinneringen oproepen zonder muziek. Hoe wordt dit gebruikt? Misschien leuk om even naar de kijken!
+- De tone of voice (de manier waarop de applicatie tegen je praat) is best persoonlijk. Hier kunnen we ons ook nog meer in verdiepen.
+- Er zijn twee verschillende lagen in het interface. Het interface waarbij de muziek wordt weergegeven lijkt een beetje op spotify. Kan dit niet beter in een “conversational UI”? Dit is misschien meer consistent.
+- Als je nog geen favorieten hebt, kan je algemene suggesties weergegeven (op basis van geslacht / leeftijd of misschien kan je nog een extra keuze geven over genre) . Dit zijn dus “start suggesties”. Als er al favorieten zijn kan je misschien een “suggestie-scherm” toevoegen.
+- Stel een patiënt begint emoties te tonen of te praten, hoe laat je dit zien bij de herinneringen? Rebecca zegt: “misschien kan je een herinnering wat opener maken als je patiënt wel reageert maar niet heel duidelijk.” Wat gebeurt er met het sociale contact? Positieve of negatieve emotie? Hoe geef je dit weer? Je zou herinneringen bijvoorbeeld kunnen opsplitsen in positieve / negatieve herinneringen, verhalen, emoties.
+- Misschien kunnen de verzorgers wel een individuele reactie toevoegen. Sommige patiënten hebben ook “hun type reactie”. Ons idee hierbij is om een structuur toe te voegen die van simpel naar complex gaat (boomstructuur). De user kan er zo diep in gaan als hij wilt.
+- Misschien kan je bij de herinnering een kort en krachtige feature toevoegen. Denk aan een steekwoord of emoji in 1 a 2 taps?
+- Als een herinnering niet meer wordt gekozen langzaam wegfaden. Ook kan je de reacties op de herinnering verzamelen en analyseren. “Welke komen vaker voor en welke niet?” Er moet dan wel telkens een data analyse gemaakt worden.
+- Hoe helpt muziek bij dagelijkse functies die voor verzorgers moeizaam zijn? Je zou een categorie muziek kunnen toevoegen die deze functies verbeterd. Misschien later als extensie.
+- Als je vroeg genoeg begint (iemand met alzheimer fase 1), kan de applicatie zo waardevol mogelijk zijn. Je kan genoeg data verzamelen. Als een patiënt in een latere fase zit kan dit invloed hebben op de (vorm van) interactie.
+
+In het kort Voor de volgende keer:
+
+- Meer consistentie in conversational flow (zo persoonlijk mogelijk, minder “screen design”)
+- Zorg voor een persoonlijke tone of voice.
+- Personaliseer muzieknummers. Denk aan suggesties.
+- Hoe laat je het resultaat van de herinnering zien? Gebruik bijvoorbeeld steekwoorden, emoties of voeg zelf tekst toe.
+- Wat doet de muziek met dagelijkse functies? (Dit kan later toegevoegd worden)
  
