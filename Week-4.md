@@ -173,3 +173,39 @@ mongoose.connection.on('connected', () => {
     console.log('mongoose is connected');
 });
 ```
+
+# 5. Code reviews
+**Vraag:** hoe onveilig is het om tokens op te slaan in een cookie? 
+
+**Antwoord van Janno**: Dit is best wel onveilig en raadt hij af om te doen. Deze Spotify tokens zijn best wel gevoelig namelijk. Als je niet toekomt aan een database, kan je heel mooi JSON Web Tokens gebruiken. Dit is een veilige manier om informatie op een toegankelijke manier op te slaan, aangezien het encrypted is en een verificatie vereist om te ontsleutelen. Op de site staat dit (en veel meer erover):
+
+JSON Web Token (JWT) is an open standard (RFC 7519) that defines a compact and self-contained way for securely transmitting information between parties as a JSON object. This information can be verified and trusted because it is digitally signed. JWTs can be signed using a secret (with the HMAC algorithm) or a public/private key pair using RSA or ECDSA.
+
+Although JWTs can be encrypted to also provide secrecy between parties, we will focus on signed tokens. Signed tokens can verify the integrity of the claims contained within it, while encrypted tokens hide those claims from other parties. When tokens are signed using public/private key pairs, the signature also certifies that only the party holding the private key is the one that signed it.
+
+# 6. Design reviews
+Ik zat op dit helemaal in de code en had de verkeerde tijd voor de design review in mijn hoofd. Deze heb ik deze week dus helaas gemist.
+
+# 7. Gesprek met de opdrachtgever
+Martijn:
+
+- Scherm “Welke verzorger meld zich aan”: is dit scherm nodig? Meestal wordt een gebruikerskeuze aangeboden op gedeelde apparaten (zoals een tv bij Netflix), maar op een telefoon hoef je alleen je eigen account te zien.
+- Artiesten toevoegen: dit zouden we ook kunnen skippen en baseren op favoriet gemaakte nummer. Dan begin je met een minder goed geprefilled profiel, maar heb je ook een lagere drempel bij account creatie
+- Andere verzorgers: flow nog niet uitgewerkt denk ik? Mag ook weg hoor, valt buiten scope lijkt me
+- Scherm “Herinnering toevoegen 1”: hier zou de optie “voeg huidige nummer toe” wellicht ook handig zijn? En “muziekstream” is misschien wat tricky qua copy, ik weet niet of iedereen dat snapt. Kunnen we ook bijvoorbeeld “Zoek een nummer” noemen.
+- Scherm “Spotify - Zoek muziek”: ik denk dat alleen covers niet genoeg zijn hier, naam van track & artiest moeten we denk ik ook tonen (zoals bij scherm “Favorieten”)
+- Scherm “Herinnering toevoegen - Gevoel”: gingen jullie nog kijken naar dubbele input? Arousal & valence principe waar Rebecca het over had, kan bijv in een kwadrant, of met 2 sliders?
+- Scherm “Herinnering toevoegen - Verzorgers”: ik denk dat deze omwille van tijd / haalbaarheid voor nu achterwege gelaten kan worden
+- Algemeen mbt copy: ik vind de verzorger aanspreken met je/jij prettiger dan “u”. Wat vindt u? ;-)
+
+Marnix:
+
+- Wat betreft tekstballonnen: zou ik niet doen, de typografie en opbouw van tekst maakt het duidelijk genoeg dat het om een gesprek gaat.
+- Schermen met buttons zonder drop shadow werken beter, frisser.
+- Over typografie: ik vind de schermen nog iets te klinisch. Mag iets persoonlijker en warmer. Dat zou ik doen door de vragen/feedback van Glory Days icm een ander lettertype te gebruiken. Een schreeflettertype komt een stuk vriendelijker over.
+- Het google lettertype source serif pro werkt erg goed en is fijn in combinatie met zijn schreefloze broertje, source sans pro die jullie in de andere elementen kunnen gebruiken, zoals knoppen, menu etc, Zie schetsje https://www.typewolf.com/site-of-the-day/fonts/source-serif-pro https://www.typewolf.com/site-of-the-day/fonts/source-sans-pro
+- De kleur van deze teksten zou ik ook aanpassen. Is nu koudgrijs. Als jullie een donkerder grijs nemen met een heel klein beetje groen (van de knoppen) erin, dan wordt alles mooi bij elkaar getrokken. Hier een snel schetsje + kleurenpalet.
+- Tone of voice in de teksten: zie Glory Days als een ‘vriend’ die helpt om patient en verzorger meer samen te brengen. Dat. Betekent dat de teksten vriendelijk en direct mogen zijn. Dus ‘Hallo’ ipv ‘welkom’, ‘je’ ipv ‘u’ etc.
+- Ps let op spelfouten ‘..die je verzorgt’ (t), ‘..welke verzorger meldt zich aan..’ (Dt) etc
+
+Marnix stuurde ons ook een schets met kleuren en lettertype die hij zou gebruiken. Ik had in mijn ontwerp ook een serif letterype gebruikt maar het team vond sans-serif sprekender. Het was fijn om duidelijk te hebben wat de opdrachtgever graag wil.
