@@ -203,3 +203,31 @@ Mijn doel bij deze digitale ontwerpen was om het heel erg laagdrempelig en conve
 
 # 6. Design review
 Voor de design review van vandaag had ik niet een specifieke vraag. Ik ben tot nu toe ook nog niet zoveel met design en UX bezig geweest. We hebben gesproken over algemene feedback en ik heb geluisterd naar de andere vragen.
+
+# 7. Gesprek met de opdrachtgever
+Op vrijdagochtend hebben we weer feedback gekregen van onze opdrachtgever. Deze keer was Rebecca er ook bij, dus zijn we nog even door de flow van ons ontwerp gegaan. Dit is de feedback die we hebben gekregen:
+
+- Pas de teksten nog even aan in de conversational UI.
+- Om stemming weer te geven doe je meestal tweedimensionaal: je kiest zegmaar twee kanten: van verdrietig of van blij. Van moe van energievol. Van negatief naar positief.
+- Het idee van Coen met de sliders doet Rebecca ook. Let er op dat je de emoties van de patiënt bepaalt, niet van de muziek. Je kan ook emoties herkennen bij patiënten. Je wilt eigenlijk dat de emoties steeds positiever worden. * Misschien kan je labels aan de emoties toevoegen (als het complex is). Je kan dingen optioneel maken en bijvoorbeeld de negatieve positieve slider minimaal maken. Je kan misschien ook dingen toevoegen bij de steekwoorden.
+- Het meten van de emoji’s kan een voorspellend systeem worden. Dit is meer interessant voor een onderzoeker, maar technisch niet helemaal haalbaar binnen de tijd.
+- De steekwoorden kan je ook al toevoegen dat het al in bolletjes staat. Als je die twee dimensies hebt, dan kan je bij de herinnering alleen maar 1 emoji laten zien. (Als een gemiddelde).
+- Marnix heeft nog een voorbeeld app die goed visueel werkt: het is kwalitatief vormgegeven.
+- Je kan bij het scherm met herinneringen ook alleen de eerste zin laten zien, en dan als de user erop klikt dan schuift het uit. Dit scherm kan je volgens Marnix ook verdelen in gradaties (kleurtype interactie) op basis van de herinnering. Wat laat je zien? Tekst of visuele weergave?
+- We moeten opletten dat we niet te veel details / features toevoegen. Het herinneringen scherm is wel overzichtelijk. Je kan ook het core affect (zie plaatje Rebecca) gebruiken om het minder complex te maken.
+- Bekijk de Mood Notes App als voorbeeld van Marnix.
+- Focus voor nu even op de kern van de applicatie. Derest is een tijdskwestie.
+- Tip van Marnix: maak twee of drie versies van een scherm om een design te ontwerpen. Het is handig om te kijken wat er wel of niet werkt. Welke lettertype is het meest leesbaar? Leg wat opties naast elkaar en laat het volgende week zien.
+- Bekijk het ontwerp van de app Ada? Conversational UI > bekijk het moodboard.
+
+Daarnaast had Marnix zelf ook nog wat belangrijke punten genoteerd:
+
+- Focus : wat ons betreft is het het belangrijkst de essentie van Glory Days goed te krijgen: het koppelen van emoties, energie en herinneringen aan persoonlijke muziek.
+- Waarin een heldere (simpele()gebruikservaring het belangrijkst is. Nice to haves kunnen kunnen jullie weglaten, scheelt tijd. Dus voor nu geen extra functionlaliteiten toevoegen zoals audio, movies, extra foto’s etc
+- Effect op de patient: we hebben vandaag een extra dimensie toegevoegd aan het in kaart brengen wat een muzieknummer met de patient doet: energie (opgewonden - rustig). Bekijk hoe we deze laag kunnen verwerken.
+- Als voorbeeld heb ik Moodnotes gegeven, waarin je op een simpele en speelse manier je mood kan vastleggen: https://www.youtube.com/watch?v=JMGByLpbj0c En denk alvast na hoe gemoedstoestanden als jaloezie er (later) ook aan gekoppeld zouden kunnen worden.
+- Vormgeving: neem een paar schermen en speel met vlakverdeling, kleur, typografie en grafische elementen. De opzet van Ada (zie Moodboard) vind ik een goed voorbeeld hoe het ‘gesprek’ fijn is vormgegeven. De kleur groen icm met 1 of 2 andere kleuren lijkt me een logische.
+- Ter inspiratie: https://www.smashingmagazine.com/2017/01/underestimated-power-color-mobile-app-design/ Als jullie de schetsjes tussendoor kunnen delen, kunnen we samen een richting kiezen (kernwoorden: transparant, vriendelijk, gezond)
+- Uit meet vorige week: speel met kleur/verloop icm beeld van artiest
+- We zijn erg benieuwd naar de Spotify-integratie. Tof dat we het hele platform kunnen negeren
+- Denken jullie zelf na hoe jullie de komende 2 weken invullen? We kunnen ons voorstellen dat nog ff flink aanpakken wordt. Het vaststellen van sub-deadlines/deliverables kan helpen om de eindstreep halen.
