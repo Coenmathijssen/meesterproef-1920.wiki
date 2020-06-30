@@ -359,4 +359,10 @@ We hebben schetsen gemaakt voor elke feature, zodat we hier weer goede ontwerp k
 
 ## 7. Code review
 **Vraag**: Hoe loop je elkaar niet in de weg wanneer je werkt in dezelfde module?
+
 **Antwoord van Janno**: De kern is om taken zo klein te maken, dat je nooit in dezelfde branch werkt. Maak taken zo minimaal dat je het altijd zo kan opsplitsen dat je niet aan hetzelfde hoeft te werken. Dan ga je namelijk code door elkaar heen schrijven en wordt het inefficiënt. Daarom is het ook zo belangrijk om heel modulair te werken. Zo kan je alles ook opsplitsen in meerdere files en loop je elkaar niet weg.
+
+## 8. Design review
+**Vraag**: Consistentie v.s reachable buttons, wat is beter?
+
+**Antwoord van Vasilis**: Hierbij is niet echt een goed of fout antwoord. Beide is belangrijk. Je kan er maar op één manier echt goed achter komen, en dat is door te testen. Helaas zijn we nog niet zover. Maar specifiek ging het over de muziek balk die opeens van onder naar boven verplaatst. Een goede oplossing hiervoor is sowieso om de verplaatsing te laten zien met een animaties. Dat is een stuk fijner voor de UX.
