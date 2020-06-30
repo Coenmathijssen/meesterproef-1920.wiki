@@ -366,3 +366,23 @@ We hebben schetsen gemaakt voor elke feature, zodat we hier weer goede ontwerp k
 **Vraag**: Consistentie v.s reachable buttons, wat is beter?
 
 **Antwoord van Vasilis**: Hierbij is niet echt een goed of fout antwoord. Beide is belangrijk. Je kan er maar op één manier echt goed achter komen, en dat is door te testen. Helaas zijn we nog niet zover. Maar specifiek ging het over de muziek balk die opeens van onder naar boven verplaatst. Een goede oplossing hiervoor is sowieso om de verplaatsing te laten zien met een animaties. Dat is een stuk fijner voor de UX.
+
+## 9. Gesprek met de opdrachtgever
+- Check of Spotify werkt zonder dat de app geopend is.
+- kan je content van Spotify gebruiken zonder dat je de app daadwerkelijk gebruikt wordt? > 2 toepassingen is misschien een beetje complex. Misschien kan Spotify op de achtergrond draaien, en dat het bijna onzichtbaar is dat je met Spotify werkt. Wat betekent dit voor de UX?
+- Misschien je de gebruiker laten focussen op het scherm, en dan de onderste balk met drie knoppen weglaten. Dan is je scherm misschien wat rustiger. (Geen afleiding)
+- De Spotify balk bovenaan kan meer een onderdeel zijn van de conversatie. Het is meer een kwestie van de vorm. Het moet niet op een menu optie lijken > maar meer een conversational flow.
+- Het lijkt misschien logischer om de Spotify balk helemaal naar beneden te trekken. Het toetsenbord klapt er dan overheen als je gaat typen.
+- Terug naar “muziekzoek scherm” ofzo, klinkt beter dan terug naar conversatie. Bedenk een goed woord.
+- Vervang het woord “herinnering” door het antwoord van de vorige vraag (titel)
+- Focus voor nu op de verzorgers (iemand zie helder is en weet hoe die met de applicatie kan omgaan). Interacteren met een patient is misschien lastiger.
+- Misschien kan je de patient voor een klein deel laten interacteren met de app. Bijvoorbeeld met de vraag: “hoe voel je je?” en dan kan de patient zelf iets aantikken.
+- Bij de genres is het logischer om 70s etc en types genres te scheiden. (Er moet ook nog een overslaan knop toegevoegd worden)
+- Is het niet slimmer om een foto van een artiest te laten zien. Is het beeld van de album sterk genoeg t.o.v de artiest zelf als je dit hebt toegevoegd aan herinnering?
+- Wat doe je als er meerdere herinneringen zijn met dezelfde artiest? Kijk bijvoorbeeld qua vormgeving hoe je dit kan onderscheiden. Misschien iets met kleur, groen is positief en rood is negatief.
+- Welke emoji’s ga je laten zien? Misschien kunnen de emoji’s langs de rand. Je kan ook wat anders doen dan de tussenstap van de tooltip > dat je het direct in de detailpagina ziet. Denk aan conversational UI of een soort datavisualisatie.
+- Maak het overzichtsscherm met herinneringen simpeler.
+- Hoe kan je nog makkelijker laten zien wat de impact van het nummer is geweest?
+- Emoji’s kan je ook als input gebruiken en kleur als feedback in een gradient. Onderzoek het kleurenstuk in relatie met emoji’s. Wat is het kleurenspectrum? Wat gebeurt er?
+- Qua UI kan je misschien meer contrast geven. Met een dark theme? Hoe krijg je kleur en functioneel begrijpelijk?
+- Laat voor volgende week even een overzicht zien aan Rebecca: wat is de flow? wat hebben jullie gedaan?
